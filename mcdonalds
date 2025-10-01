@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's - Historia, Misión, Visión y Productos</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para usar colores y fuentes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mcd-red': '#E51921',
+                        'mcd-yellow': '#FFC72C',
+                        'mcd-dark': '#292929',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Importar la fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para la animación del botón */
+        .animated-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .animated-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+        .animated-btn.active {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px #FFC72C, 0 10px 15px rgba(0, 0, 0, 0.3);
+            background-color: #f7a900; /* Un amarillo más oscuro para el activo */
+        }
+        /* Ajuste para que la imagen de fondo cubra bien */
+        .hero-bg {
+            background-image: url('https://placehold.co/1200x400/E51921/FFFFFF?text=Bienvenidos+a+McDonald\'s');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Estilo para ocultar las secciones inicialmente */
+        .content-section {
+            display: none;
+        }
+
+        /* Responsive adjustments for mobile menu */
+        @media (max-width: 768px) {
+            #nav-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .animated-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-mcd-dark">
+
+    <!-- Encabezado y Sección Hero -->
+    <header class="bg-mcd-red shadow-lg">
+        <div class="hero-bg py-20 md:py-32 flex flex-col items-center justify-center">
+            <div class="bg-white/90 p-6 sm:p-10 rounded-xl shadow-2xl text-center max-w-lg">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-mcd-red mb-2">
+                    McDonald's
+                </h1>
+                <p class="text-xl md:text-2xl text-mcd-dark font-medium">
+                    Lo que nos mueve, lo que somos.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegación con Botones Animados -->
+    <nav class="bg-mcd-dark p-4 sticky top-0 z-10 shadow-xl">
+        <div id="nav-buttons" class="container mx-auto flex flex-wrap justify-center gap-4">
+            <button id="btn-historia" onclick="showSection('historia')" class="animated-btn bg-mcd-yellow text-mcd-dark font-bold py-3 px-6 rounded-lg uppercase tracking-wider active">
+                Historia
+            </button>
+            <button id="btn-mision" onclick="showSection('mision')" class="animated-btn bg-mcd-yellow text-mcd-dark font-bold py-3 px-6 rounded-lg uppercase tracking-wider">
+                Misión
+            </button>
+            <button id="btn-vision" onclick="showSection('vision')" class="animated-btn bg-mcd-yellow text-mcd-dark font-bold py-3 px-6 rounded-lg uppercase tracking-wider">
+                Visión
+            </button>
+            <button id="btn-productos" onclick="showSection('productos')" class="animated-btn bg-mcd-yellow text-mcd-dark font-bold py-3 px-6 rounded-lg uppercase tracking-wider">
+                Productos
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal de Contenido -->
+    <main class="container mx-auto p-4 sm:p-8 mt-8">
+
+        <!-- Sección de Historia -->
+        <section id="historia" class="content-section bg-white p-6 md:p-10 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-mcd-red mb-6 border-b-4 border-mcd-yellow pb-2">Nuestra Historia: El Nacimiento de un Gigante</h2>
+
+            <!-- Imagen agregada de la historia de McDonald's -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShXnyLAm8-1V0_kb0VJkSsenbjLtOUL2Y8ow&s" 
+                 alt="Antiguo restaurante McDonald's" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x300/E51921/FFFFFF?text=Imagen+de+la+Historia+no+disponible';" 
+                 class="w-full h-auto object-cover rounded-xl mb-6 shadow-md">
+
+            <div class="text-lg space-y-4">
+                <p>
+                    McDonald's comenzó en 1940, cuando los hermanos **Richard y Maurice McDonald** abrieron un restaurante de barbacoa en San Bernardino, California. Sin embargo, el verdadero punto de inflexión llegó en 1948, cuando simplificaron drásticamente su menú a solo nueve artículos, enfocándose en hamburguesas, papas fritas y batidos. Este fue el nacimiento del "Speedee Service System" (Sistema de Servicio Rápido), un concepto revolucionario de línea de ensamblaje para alimentos.
+                </p>
+                <p>
+                    El éxito masivo y la expansión global se deben a **Ray Kroc**, un vendedor de máquinas de batidos. En 1954, Kroc quedó impresionado por la eficiencia del sistema de los hermanos McDonald y propuso convertirse en su agente de franquicias. Abrió el primer restaurante franquiciado de McDonald's en Des Plaines, Illinois, en 1955, y a partir de ahí, la marca se disparó, llevando la experiencia de comida rápida al mundo entero.
+                </p>
+                <p class="italic text-gray-600">
+                    Desde un pequeño puesto hasta una de las cadenas de restaurantes más reconocidas del planeta, la historia de McDonald's es un testimonio de innovación y estandarización.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección de Misión -->
+        <section id="mision" class="content-section bg-white p-6 md:p-10 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-mcd-red mb-6 border-b-4 border-mcd-yellow pb-2">Nuestra Misión: Alimentando Sonrisas</h2>
+            <div class="text-lg space-y-4">
+                <p>
+                    La misión principal de McDonald's es ser el lugar y la forma favorita de comer y beber de nuestros clientes. Esto se logra a través de:
+                </p>
+                <ul class="list-disc list-inside ml-4 space-y-2">
+                    <li>Ofrecer alimentos de **alta calidad** en un ambiente limpio y agradable.</li>
+                    <li>Garantizar un **servicio rápido** y amigable en cada visita.</li>
+                    <li>Crear una **experiencia de valor** excepcional para que cada cliente se sienta bienvenido y satisfecho.</li>
+                </ul>
+                <p>
+                    Nos enfocamos en la **satisfacción del cliente** en todo lo que hacemos, desde el producto que servimos hasta la interacción que ofrecemos. Buscamos superar las expectativas diariamente.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección de Visión -->
+        <section id="vision" class="content-section bg-white p-6 md:p-10 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-mcd-red mb-6 border-b-4 border-mcd-yellow pb-2">Nuestra Visión: Liderazgo Global</h2>
+            <div class="text-lg space-y-4">
+                <p>
+                    La visión de McDonald's es acelerar nuestro compromiso de ser una **empresa de alimentos mejor y más moderna**, brindando resultados financieros sólidos y generando un impacto positivo en las comunidades.
+                </p>
+                <p>
+                    Nuestra visión de futuro se centra en tres pilares estratégicos:
+                </p>
+                <ol class="list-decimal list-inside ml-4 space-y-2">
+                    <li>**Estar Centrados en el Cliente:** Utilizar la tecnología para ofrecer experiencias más personalizadas y convenientes.</li>
+                    <li>**Compromiso con la Gente:** Invertir en nuestros empleados y socios para asegurar un crecimiento mutuo y sostenible.</li>
+                    <li>**Ser una Marca Global:** Mantener nuestra posición como líder mundial de la comida rápida, adaptándonos a los gustos locales.</li>
+                </ol>
+                <p class="font-semibold text-mcd-red">
+                    Nos esforzamos por ser la mejor opción, no solo por lo que vendemos, sino por cómo lo vendemos.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección de Productos -->
+        <section id="productos" class="content-section bg-white p-6 md:p-10 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-mcd-red mb-6 border-b-4 border-mcd-yellow pb-2">Nuestros Productos Estrella</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tarjeta de Producto 1: Big Mac - Ahora con placeholder -->
+                <div class="bg-mcd-yellow/20 p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/300x200/FFC72C/E51921?text=Big+Mac" onerror="this.onerror=null;this.src='https://placehold.co/300x200/FFC72C/E51921?text=Big+Mac';" alt="Imagen de una Big Mac" class="w-full h-32 object-cover rounded-md mb-3">
+                    <h3 class="text-xl font-bold text-mcd-dark">Big Mac</h3>
+                    <p class="text-sm text-gray-700 mt-1">Dos carnes de res, salsa especial, lechuga, queso, pepinillos, cebolla en un pan de sésamo de tres partes.</p>
+                </div>
+
+                <!-- Tarjeta de Producto 2: Papas Fritas -->
+                <div class="bg-mcd-yellow/20 p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/300x200/FFC72C/E51921?text=Papas+Fritas" onerror="this.onerror=null;this.src='https://placehold.co/300x200/FFC72C/E51921?text=Papas+Fritas';" alt="Imagen de Papas Fritas" class="w-full h-32 object-cover rounded-md mb-3">
+                    <h3 class="text-xl font-bold text-mcd-dark">Papas Fritas</h3>
+                    <p class="text-sm text-gray-700 mt-1">Nuestras famosas papas doradas, crujientes por fuera y suaves por dentro, con la sal perfecta.</p>
+                </div>
+
+                <!-- Tarjeta de Producto 3: McFlurry -->
+                <div class="bg-mcd-yellow/20 p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/300x200/FFC72C/E51921?text=McFlurry" onerror="this.onerror=null;this.src='https://placehold.co/300x200/FFC72C/E51921?text=McFlurry';" alt="Imagen de un McFlurry" class="w-full h-32 object-cover rounded-md mb-3">
+                    <h3 class="text-xl font-bold text-mcd-dark">McFlurry</h3>
+                    <p class="text-sm text-gray-700 mt-1">El delicioso helado de vainilla suave mezclado con tus trozos de galleta o chocolate favoritos.</p>
+                </div>
+
+                <!-- Tarjeta de Producto 4: McNuggets -->
+                <div class="bg-mcd-yellow/20 p-4 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/300x200/FFC72C/E51921?text=McNuggets" onerror="this.onerror=null;this.src='https://placehold.co/300x200/FFC72C/E51921?text=McNuggets';" alt="Imagen de Chicken McNuggets" class="w-full h-32 object-cover rounded-md mb-3">
+                    <h3 class="text-xl font-bold text-mcd-dark">Chicken McNuggets</h3>
+                    <p class="text-sm text-gray-700 mt-1">Trozos de pollo jugosos, perfectamente empanizados y servidos con tu salsa preferida.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-mcd-dark text-white p-6 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 McDonald's - Información Corporativa. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para la navegación y animación de secciones -->
+    <script>
+        /**
+         * Función para mostrar la sección de contenido solicitada y actualizar el botón activo.
+         * @param {string} sectionId - El ID de la sección a mostrar ('historia', 'mision', 'vision', 'productos').
+         */
+        function showSection(sectionId) {
+            // 1. Ocultar todas las secciones de contenido
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 2. Desactivar el estilo 'active' de todos los botones
+            document.querySelectorAll('.animated-btn').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 3. Mostrar la sección solicitada
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                // Usamos 'block' para que ocupe el espacio completo y se vea bien en mobile
+                targetSection.style.display = 'block';
+            }
+
+            // 4. Activar el estilo 'active' del botón correspondiente
+            const targetButton = document.getElementById(`btn-${sectionId}`);
+            if (targetButton) {
+                targetButton.classList.add('active');
+            }
+
+            // Opcional: Hacer scroll suave a la sección
+            if (targetSection) {
+                 targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Mostrar la sección 'Historia' por defecto al cargar la página
+        window.onload = function() {
+            showSection('historia');
+        };
+    </script>
+
+</body>
+</html>
